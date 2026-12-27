@@ -12,14 +12,21 @@ export const useAnecdotes = () => {
     const createdAnecdote = await anecdoteService.createNew(anecdote);
     setAnecdotes(
       anecdotes.concat({
-        ...createdAnecdote,
-        id: Math.round(Math.random() * 10000),
+        createdAnecdote,
       })
+    );
+  };
+
+  const deleteAnecdote = async (id) => {
+    await anecdoteService.remove(id);
+    setAnecdotes((anecdotes) =>
+      anecdotes.filter((anecdote) => anecdote.id !== id)
     );
   };
 
   return {
     anecdotes,
     addAnecdote,
+    deleteAnecdote,
   };
 };
